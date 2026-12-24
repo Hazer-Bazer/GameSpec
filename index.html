@@ -132,11 +132,13 @@
             font-size: 1rem;
         }
 
-        /* Hero */
+        /* Hero mit Bild rechts & sanftem Verlauf */
         .hero-section {
             margin: 2rem 0;
             padding: 3rem 2.5rem;
-            background: linear-gradient(135deg, #1b1b1b 0%, #142226 100%);
+            background:
+                linear-gradient(90deg, rgba(20, 26, 28, 0.96) 0%, rgba(20, 26, 28, 0.82) 48%, rgba(20, 26, 28, 0.25) 100%),
+                url("images/Stranger_Than_Heaven.jpg") right center / cover no-repeat;
             border: 1px solid #2c3e42;
             border-radius: 12px;
         }
@@ -763,6 +765,9 @@
             .hero-section {
                 margin: 1.25rem 0;
                 padding: 1.75rem 1.25rem;
+                background:
+                    linear-gradient(180deg, rgba(20, 26, 28, 0.88) 0%, rgba(20, 26, 28, 0.94) 100%),
+                    url("images/Stranger_Than_Heaven.jpg") center / cover no-repeat;
             }
 
             .hero-section h1 {
@@ -1080,7 +1085,7 @@
             {
                 id: 0,
                 title: "Lost Hellden",
-                image: "images/Lost_Hellden.jpg", // z. B. "images/lost-hellden.jpg"
+                image: "images/Lost_Hellden.jpg",
                 platform: "Konsole",
                 platformsFull: "PC, PS4, PS5, Xbox Series X|S, Nintendo Switch",
                 genre: "RPG",
