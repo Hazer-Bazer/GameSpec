@@ -399,6 +399,7 @@
 
         .release-info {
             flex: 1;
+            min-width: 180px;
         }
 
         .release-info h3 {
@@ -409,6 +410,57 @@
         .release-info p {
             color: #999;
             font-size: 0.88rem;
+        }
+
+        /* Store-Links in der Release-Liste & im Modal */
+        .store-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.3rem 0.65rem;
+            background-color: #242424;
+            border: 1px solid #3a3a3a;
+            border-radius: 5px;
+            color: #e0e0e0;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .store-btn:hover {
+            border-color: #00e5ff;
+            color: #00e5ff;
+            background-color: #1e2a2e;
+        }
+
+        .modal-stores {
+            margin-top: 1.1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .modal-stores-label {
+            display: block;
+            font-size: 0.82rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.55rem;
+            font-weight: 700;
+        }
+
+        .modal-stores .store-btn {
+            padding: 0.4rem 0.85rem;
+            font-size: 0.85rem;
         }
 
         /* Kategorien-Grid */
@@ -870,7 +922,7 @@
         <div id="page-releases" class="page-view">
             <section class="page-intro">
                 <h1>Release-Kalender</h1>
-                <p>Alle kommenden und aktuellen Spiele nach Zeitraum im Überblick. Klick auf einen Eintrag für die Details.</p>
+                <p>Alle kommenden und aktuellen Spiele nach Zeitraum im Überblick. Klick auf einen Eintrag für die Details oder direkt auf den Store-Link.</p>
             </section>
             <section class="release-list" id="releaseList"></section>
         </div>
@@ -1072,6 +1124,7 @@
             <div class="meta" id="modalMeta"></div>
             <p id="modalDesc"></p>
             <div class="modal-specs" id="modalSpecs"></div>
+            <div class="modal-stores" id="modalStores"></div>
         </div>
     </div>
 
@@ -1093,7 +1146,13 @@
                 developer: "Artisan Studios",
                 publisher: "k. A.",
                 specs: "Keine offiziellen PC-Anforderungen veröffentlicht",
-                desc: "Das letzte große Rollenspiel-Release zum Jahreswechsel 2026/27 für nahezu alle aktuellen Plattformen."
+                desc: "Das letzte große Rollenspiel-Release zum Jahreswechsel 2026/27 für nahezu alle aktuellen Plattformen.",
+                stores: [
+                    { name: "Steam", url: "https://store.steampowered.com/search/?term=Lost+Hellden" },
+                    { name: "PlayStation", url: "https://store.playstation.com/de-de/search/Lost%20Hellden" },
+                    { name: "Xbox", url: "https://www.xbox.com/de-DE/Search/Results?q=Lost%20Hellden" },
+                    { name: "Nintendo", url: "https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Lost%20Hellden" }
+                ]
             },
             {
                 id: 1,
@@ -1106,7 +1165,13 @@
                 developer: "Armatus Team",
                 publisher: "k. A.",
                 specs: "Min.: i5-8400 / Ryzen 5 2600, 16 GB RAM, GTX 1070 • Empf.: i5-12600K / Ryzen 5 5600X, 32 GB RAM, RTX 3070, 60 GB (Win 11)",
-                desc: "Bietet umfangreiche Komfort-Optionen wie Save Anytime, anpassbare Textgrößen und ist ohne Quick-Time-Events spielbar."
+                desc: "Bietet umfangreiche Komfort-Optionen wie Save Anytime, anpassbare Textgrößen und ist ohne Quick-Time-Events spielbar.",
+                stores: [
+                    { name: "Steam", url: "https://store.steampowered.com/search/?term=Armatus" },
+                    { name: "PlayStation", url: "https://store.playstation.com/de-de/search/Armatus" },
+                    { name: "Xbox", url: "https://www.xbox.com/de-DE/Search/Results?q=Armatus" },
+                    { name: "Nintendo", url: "https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Armatus" }
+                ]
             },
             {
                 id: 2,
@@ -1119,7 +1184,12 @@
                 developer: "Spike Chunsoft",
                 publisher: "Spike Chunsoft",
                 specs: "Keine offiziellen PC-Anforderungen veröffentlicht",
-                desc: "Neuauflage und Collection rund um den Kult-Krimi-Visual-Novel-Hit für PC und Konsolen."
+                desc: "Neuauflage und Collection rund um den Kult-Krimi-Visual-Novel-Hit für PC und Konsolen.",
+                stores: [
+                    { name: "Steam", url: "https://store.steampowered.com/search/?term=Danganronpa+2x2" },
+                    { name: "PlayStation", url: "https://store.playstation.com/de-de/search/Danganronpa%202x2" },
+                    { name: "Nintendo", url: "https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Danganronpa%202x2" }
+                ]
             },
             {
                 id: 3,
@@ -1132,7 +1202,12 @@
                 developer: "Ryu Ga Gotoku Studio",
                 publisher: "SEGA",
                 specs: "Min.: i5-8400, 10 GB RAM, RTX 2060 • Empf.: i7-8700K / Ryzen 5 3600, 16 GB RAM, RTX 4070 / RX 6700 XT (12 GB VRAM), 65 GB, Win 11",
-                desc: "Spielt in Japan von 1915 bis in die 1960er, nutzt die Dragon Engine und Denuvo. Auf High sind 12 GB VRAM entscheidend."
+                desc: "Spielt in Japan von 1915 bis in die 1960er, nutzt die Dragon Engine und Denuvo. Auf High sind 12 GB VRAM entscheidend.",
+                stores: [
+                    { name: "Steam", url: "https://store.steampowered.com/search/?term=Stranger+Than+Heaven" },
+                    { name: "PlayStation", url: "https://store.playstation.com/de-de/search/Stranger%20Than%20Heaven" },
+                    { name: "Xbox", url: "https://www.xbox.com/de-DE/Search/Results?q=Stranger%20Than%20Heaven" }
+                ]
             },
             {
                 id: 4,
@@ -1145,7 +1220,11 @@
                 developer: "Naked Rain",
                 publisher: "NetEase Games",
                 specs: "Min.: i5-9400F, 16 GB RAM, GTX 1060 6 GB, 40 GB • Empf.: i7-12700K / Ryzen 9 9900X, 32 GB RAM, RTX 3080, 100 GB SSD",
-                desc: "Free-to-Play Open-World-Action-RPG (Solo & Online-Koop). DLSS 4.5 und Raytracing folgen laut NVIDIA per Update."
+                desc: "Free-to-Play Open-World-Action-RPG (Solo & Online-Koop). DLSS 4.5 und Raytracing folgen laut NVIDIA per Update.",
+                stores: [
+                    { name: "Steam", url: "https://store.steampowered.com/search/?term=Ananta" },
+                    { name: "PlayStation", url: "https://store.playstation.com/de-de/search/Ananta" }
+                ]
             },
             {
                 id: 5,
@@ -1158,7 +1237,12 @@
                 developer: "Alpha Channel Inc.",
                 publisher: "Kepler Interactive",
                 specs: "Min.: i7-8700K, 8 GB RAM, GTX 1070 Ti • Empf.: i7-10700K / Ryzen 5 5600X, 12 GB RAM, RTX 3070 / RX 6700 XT, 45 GB SSD, Win 11",
-                desc: "Fahrzeug-Action mit Roguelite-Progression und über 40 modularen Bauteilen. SSD wird dringend empfohlen."
+                desc: "Fahrzeug-Action mit Roguelite-Progression und über 40 modularen Bauteilen. SSD wird dringend empfohlen.",
+                stores: [
+                    { name: "Steam", url: "https://store.steampowered.com/search/?term=TankRat" },
+                    { name: "Epic Games", url: "https://store.epicgames.com/de/browse?q=TankRat" },
+                    { name: "PlayStation", url: "https://store.playstation.com/de-de/search/TankRat" }
+                ]
             },
             {
                 id: 6,
@@ -1171,7 +1255,11 @@
                 developer: "Playground Games",
                 publisher: "Xbox Game Studios",
                 specs: "Basisspiel Forza Horizon 6 erforderlich",
-                desc: "Erste große Erweiterung mit Kurs auf Okinawa, vier neuen Renndisziplinen und einem Rivalen, verkörpert von Sung Kang."
+                desc: "Erste große Erweiterung mit Kurs auf Okinawa, vier neuen Renndisziplinen und einem Rivalen, verkörpert von Sung Kang.",
+                stores: [
+                    { name: "Xbox", url: "https://www.xbox.com/de-DE/Search/Results?q=Forza%20Horizon%206" },
+                    { name: "Steam", url: "https://store.steampowered.com/search/?term=Forza+Horizon+6" }
+                ]
             },
             {
                 id: 7,
@@ -1184,7 +1272,10 @@
                 developer: "Firesprite",
                 publisher: "Sony Interactive Entertainment",
                 specs: "PS5-Exklusivtitel",
-                desc: "Neues interaktives Horror-Abenteuer auf einer tropischen Insel mit verzweigtem Entscheidungssystem."
+                desc: "Neues interaktives Horror-Abenteuer auf einer tropischen Insel mit verzweigtem Entscheidungssystem.",
+                stores: [
+                    { name: "PlayStation", url: "https://store.playstation.com/de-de/search/Until%20Dawn%202" }
+                ]
             },
             {
                 id: 8,
@@ -1197,7 +1288,10 @@
                 developer: "MercurySteam & Nintendo EPD",
                 publisher: "Nintendo",
                 specs: "Nintendo Switch 2-Exklusivtitel",
-                desc: "Neues 2D-Action-Adventure mit Samus Aran und einer neuen Mechanik zum Absorbieren feindlicher Energie."
+                desc: "Neues 2D-Action-Adventure mit Samus Aran und einer neuen Mechanik zum Absorbieren feindlicher Energie.",
+                stores: [
+                    { name: "Nintendo", url: "https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Metroid%20Ravenous" }
+                ]
             },
             {
                 id: 9,
@@ -1210,7 +1304,12 @@
                 developer: "4A Games",
                 publisher: "Deep Silver",
                 specs: "Bonus-Ausblick: PC-Specs folgen zum Release",
-                desc: "Rückkehr in die dunklen, beklemmenden Moskauer Tunnel als erstes großes Februar-Highlight."
+                desc: "Rückkehr in die dunklen, beklemmenden Moskauer Tunnel als erstes großes Februar-Highlight.",
+                stores: [
+                    { name: "Steam", url: "https://store.steampowered.com/app/2590240/METRO_2039/" },
+                    { name: "PlayStation", url: "https://store.playstation.com/de-de/search/Metro%202039" },
+                    { name: "Xbox", url: "https://www.xbox.com/de-DE/Search/Results?q=Metro%202039" }
+                ]
             }
         ];
 
@@ -1256,6 +1355,15 @@
                 switchPage(el.dataset.page);
             });
         });
+
+        function renderStoreButtons(stores) {
+            if (!stores || stores.length === 0) return "";
+            return stores.map(store => `
+                <a href="${store.url}" target="_blank" rel="noopener noreferrer" class="store-btn" onclick="event.stopPropagation()">
+                    ${store.name} &#8599;
+                </a>
+            `).join("");
+        }
 
         function renderGames() {
             const filtered = games.filter(g => {
@@ -1306,6 +1414,9 @@
                         <h3>${game.title}</h3>
                         <p>${game.genre} • ${game.publisher !== "k. A." ? game.publisher : game.developer}</p>
                     </div>
+                    <div class="store-links">
+                        ${renderStoreButtons(game.stores)}
+                    </div>
                     <span class="badge" style="margin-bottom:0;">${game.platform}</span>
                 </div>
             `).join("");
@@ -1351,6 +1462,9 @@
                 <div><span>Plattformen</span><strong>${game.platformsFull}</strong></div>
                 <div><span>PC-Specs / Hinweis</span><strong style="text-align:right; max-width:65%;">${game.specs}</strong></div>
             `;
+            document.getElementById("modalStores").innerHTML = game.stores && game.stores.length
+                ? `<span class="modal-stores-label">Kaufen / Zum Store</span><div class="store-links">${renderStoreButtons(game.stores)}</div>`
+                : "";
             modalOverlay.classList.add("open");
         }
 
