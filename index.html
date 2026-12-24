@@ -412,7 +412,7 @@
             font-size: 0.88rem;
         }
 
-        /* Store-Links in der Release-Liste & im Modal */
+        /* Store-Links in der Release-Liste, Guides & im Modal */
         .store-links {
             display: flex;
             flex-wrap: wrap;
@@ -587,6 +587,64 @@
 
         .guide-article li strong {
             color: #fff;
+        }
+
+        /* Indie-Perlen Einträge mit Bild & Store-Links */
+        .indie-entry {
+            background-color: #141414;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .indie-img {
+            width: 220px;
+            min-height: 150px;
+            background-color: #202020;
+            border-right: 1px solid #2a2a2a;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.8rem;
+            overflow: hidden;
+        }
+
+        .indie-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .indie-content {
+            padding: 1.25rem 1.4rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .indie-content h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #00e5ff;
+        }
+
+        .indie-meta {
+            font-size: 0.85rem;
+            color: #ffcc00;
+            font-weight: 600;
+        }
+
+        .indie-content p {
+            color: #ccc;
+            font-size: 0.93rem;
+            flex: 1;
         }
 
         .guide-tip {
@@ -856,6 +914,17 @@
                 font-size: 1rem;
             }
 
+            .indie-entry {
+                flex-direction: column;
+            }
+
+            .indie-img {
+                width: 100%;
+                height: 160px;
+                border-right: none;
+                border-bottom: 1px solid #2a2a2a;
+            }
+
             .filter-bar {
                 flex-direction: column;
                 align-items: flex-start;
@@ -958,7 +1027,7 @@
                 <article class="guide-card" onclick="openGuide('indie-perlen')">
                     <span class="badge">Indie-Guide</span>
                     <h3>Indie-Perlen, die man leicht übersieht</h3>
-                    <p>Sechs starke Geheimtipps abseits der AAA-Blockbuster – von Cozy-Detektivspiel bis Survival-Horror.</p>
+                    <p>Sechs starke Geheimtipps abseits der AAA-Blockbuster – mit Bildern und direkten Store-Links.</p>
                     <span class="guide-link">Guide öffnen &rarr;</span>
                 </article>
             </section>
@@ -1106,47 +1175,113 @@
                 <div class="guide-subtitle">Sechs starke Geheimtipps abseits der großen AAA-Blockbuster.</div>
                 <p class="lead">Zwischen riesigen Open-World-Titeln und Marketing-Feuerwerken gehen oft genau die Spiele unter, die mit frischen Ideen, extrem viel Liebe zum Detail und unschlagbarem Spielgefühl überraschen. Hier sind unsere Top-Empfehlungen für dein nächstes Wochenende.</p>
 
-                <h2>1. Tunic</h2>
-                <ul>
-                    <li><strong>Studio / Genre:</strong> Andrew Shouldice (Finji) • Action-Adventure / Rätsel</li>
-                    <li><strong>Plattformen:</strong> PC, PS4, PS5, Xbox Series X|S, Nintendo Switch</li>
-                    <li><strong>Warum es eine Perle ist:</strong> Sieht aus wie ein niedliches Zelda-Abenteuer mit einem kleinen Fuchs, entpuppt sich aber als geniales Geheimnis-Spiel. Du sammelst Seiten einer kryptischen Spielanleitung, deren Sprache du selbst entschlüsselst – pure Entdecker-Magie.</li>
-                </ul>
+                <!-- 1. Tunic -->
+                <div class="indie-entry">
+                    <div class="indie-img">
+                        <!-- Bild-Pfad hier anpassen, z. B. "images/Tunic.jpg" -->
+                        <img src="images/Tunic.jpg" alt="Tunic" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Bild: Tunic</span>';">
+                    </div>
+                    <div class="indie-content">
+                        <h2>1. Tunic</h2>
+                        <div class="indie-meta">Andrew Shouldice (Finji) • Action-Adventure / Rätsel • PC, PS4/5, Xbox, Switch</div>
+                        <p>Sieht aus wie ein niedliches Zelda-Abenteuer mit einem kleinen Fuchs, entpuppt sich aber als geniales Geheimnis-Spiel. Du sammelst Seiten einer kryptischen Spielanleitung, deren Sprache du selbst entschlüsselst – pure Entdecker-Magie.</p>
+                        <div class="store-links">
+                            <a href="https://store.steampowered.com/search/?term=Tunic" target="_blank" rel="noopener noreferrer" class="store-btn">Steam &#8599;</a>
+                            <a href="https://store.playstation.com/de-de/search/Tunic" target="_blank" rel="noopener noreferrer" class="store-btn">PlayStation &#8599;</a>
+                            <a href="https://www.xbox.com/de-DE/Search/Results?q=Tunic" target="_blank" rel="noopener noreferrer" class="store-btn">Xbox &#8599;</a>
+                            <a href="https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Tunic" target="_blank" rel="noopener noreferrer" class="store-btn">Nintendo &#8599;</a>
+                        </div>
+                    </div>
+                </div>
 
-                <h2>2. Animal Well</h2>
-                <ul>
-                    <li><strong>Studio / Genre:</strong> Billy Basso (Bigmode) • Metroidvania / Puzzle</li>
-                    <li><strong>Plattformen:</strong> PC, PS5, Xbox Series X|S, Nintendo Switch</li>
-                    <li><strong>Warum es eine Perle ist:</strong> Ein atmosphärisches, gerade mal rund 35 MB kleines Meisterwerk voller versteckter Ebenen, cleverer Physik-Rätsel und ohne ein einziges überflüssiges Textfeld. Ideal für alle, die sich gern komplett in einer Welt verlieren.</li>
-                </ul>
+                <!-- 2. Animal Well -->
+                <div class="indie-entry">
+                    <div class="indie-img">
+                        <img src="images/Animal_Well.jpg" alt="Animal Well" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Bild: Animal Well</span>';">
+                    </div>
+                    <div class="indie-content">
+                        <h2>2. Animal Well</h2>
+                        <div class="indie-meta">Billy Basso (Bigmode) • Metroidvania / Puzzle • PC, PS5, Xbox, Switch</div>
+                        <p>Ein atmosphärisches, gerade mal rund 35 MB kleines Meisterwerk voller versteckter Ebenen, cleverer Physik-Rätsel und ohne ein einziges überflüssiges Textfeld. Ideal für alle, die sich gern komplett in einer Welt verlieren.</p>
+                        <div class="store-links">
+                            <a href="https://store.steampowered.com/search/?term=Animal+Well" target="_blank" rel="noopener noreferrer" class="store-btn">Steam &#8599;</a>
+                            <a href="https://store.playstation.com/de-de/search/Animal%20Well" target="_blank" rel="noopener noreferrer" class="store-btn">PlayStation &#8599;</a>
+                            <a href="https://www.xbox.com/de-DE/Search/Results?q=Animal%20Well" target="_blank" rel="noopener noreferrer" class="store-btn">Xbox &#8599;</a>
+                            <a href="https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Animal%20Well" target="_blank" rel="noopener noreferrer" class="store-btn">Nintendo &#8599;</a>
+                        </div>
+                    </div>
+                </div>
 
-                <h2>3. Signalis</h2>
-                <ul>
-                    <li><strong>Studio / Genre:</strong> rose-engine (Humble Games) • Survival-Horror</li>
-                    <li><strong>Plattformen:</strong> PC, PS4, Xbox One, Nintendo Switch</li>
-                    <li><strong>Warum es eine Perle ist:</strong> Eine Liebeserklärung an klassisches <em>Resident Evil</em> und <em>Silent Hill</em> – nur in gestochen scharfer Retro-3D-Optik, mit beklemmendem Sci-Fi-Soundtrack und einer Story, die noch Tage nach dem Abspann nachhallt.</li>
-                </ul>
+                <!-- 3. Signalis -->
+                <div class="indie-entry">
+                    <div class="indie-img">
+                        <img src="images/Signalis.jpg" alt="Signalis" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Bild: Signalis</span>';">
+                    </div>
+                    <div class="indie-content">
+                        <h2>3. Signalis</h2>
+                        <div class="indie-meta">rose-engine (Humble Games) • Survival-Horror • PC, PS4, Xbox One, Switch</div>
+                        <p>Eine Liebeserklärung an klassisches <em>Resident Evil</em> und <em>Silent Hill</em> – nur in gestochen scharfer Retro-3D-Optik, mit beklemmendem Sci-Fi-Soundtrack und einer Story, die noch Tage nach dem Abspann nachhallt.</p>
+                        <div class="store-links">
+                            <a href="https://store.steampowered.com/search/?term=Signalis" target="_blank" rel="noopener noreferrer" class="store-btn">Steam &#8599;</a>
+                            <a href="https://store.playstation.com/de-de/search/Signalis" target="_blank" rel="noopener noreferrer" class="store-btn">PlayStation &#8599;</a>
+                            <a href="https://www.xbox.com/de-DE/Search/Results?q=Signalis" target="_blank" rel="noopener noreferrer" class="store-btn">Xbox &#8599;</a>
+                            <a href="https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Signalis" target="_blank" rel="noopener noreferrer" class="store-btn">Nintendo &#8599;</a>
+                        </div>
+                    </div>
+                </div>
 
-                <h2>4. Outer Wilds</h2>
-                <ul>
-                    <li><strong>Studio / Genre:</strong> Mobius Digital (Annapurna Interactive) • Sci-Fi-Erkundung / Rätsel</li>
-                    <li><strong>Plattformen:</strong> PC, PS4, PS5, Xbox Series X|S, Nintendo Switch</li>
-                    <li><strong>Warum es eine Perle ist:</strong> Ein komplettes Sonnensystem in einer 22-Minuten-Zeitschleife. Es gibt keine klassischen Upgrades – dein einziger Fortschritt ist dein eigenes Wissen über die Welt. Unbedingt ohne Spoiler spielen!</li>
-                </ul>
+                <!-- 4. Outer Wilds -->
+                <div class="indie-entry">
+                    <div class="indie-img">
+                        <img src="images/Outer_Wilds.jpg" alt="Outer Wilds" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Bild: Outer Wilds</span>';">
+                    </div>
+                    <div class="indie-content">
+                        <h2>4. Outer Wilds</h2>
+                        <div class="indie-meta">Mobius Digital (Annapurna Interactive) • Sci-Fi-Erkundung / Rätsel • PC, PS4/5, Xbox, Switch</div>
+                        <p>Ein komplettes Sonnensystem in einer 22-Minuten-Zeitschleife. Es gibt keine klassischen Upgrades – dein einziger Fortschritt ist dein eigenes Wissen über die Welt. Unbedingt ohne Spoiler spielen!</p>
+                        <div class="store-links">
+                            <a href="https://store.steampowered.com/search/?term=Outer+Wilds" target="_blank" rel="noopener noreferrer" class="store-btn">Steam &#8599;</a>
+                            <a href="https://store.playstation.com/de-de/search/Outer%20Wilds" target="_blank" rel="noopener noreferrer" class="store-btn">PlayStation &#8599;</a>
+                            <a href="https://www.xbox.com/de-DE/Search/Results?q=Outer%20Wilds" target="_blank" rel="noopener noreferrer" class="store-btn">Xbox &#8599;</a>
+                            <a href="https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Outer%20Wilds" target="_blank" rel="noopener noreferrer" class="store-btn">Nintendo &#8599;</a>
+                        </div>
+                    </div>
+                </div>
 
-                <h2>5. Dave the Diver</h2>
-                <ul>
-                    <li><strong>Studio / Genre:</strong> MINTROCKET • Abenteuer / Restaurant-Sim</li>
-                    <li><strong>Plattformen:</strong> PC, PS4, PS5, Nintendo Switch</li>
-                    <li><strong>Warum es eine Perle ist:</strong> Tagsüber tauchst du in einer traumhaften Pixel-Unterwasserwelt nach Fischen und Schätzen, abends führst du ein Sushi-Restaurant. Der Mix aus entspanntem Gameplay, Humor und ständig neuen Ideen macht extrem süchtig.</li>
-                </ul>
+                <!-- 5. Dave the Diver -->
+                <div class="indie-entry">
+                    <div class="indie-img">
+                        <img src="images/Dave_the_Diver.jpg" alt="Dave the Diver" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Bild: Dave the Diver</span>';">
+                    </div>
+                    <div class="indie-content">
+                        <h2>5. Dave the Diver</h2>
+                        <div class="indie-meta">MINTROCKET • Abenteuer / Restaurant-Sim • PC, PS4/5, Switch</div>
+                        <p>Tagsüber tauchst du in einer traumhaften Pixel-Unterwasserwelt nach Fischen und Schätzen, abends führst du ein Sushi-Restaurant. Der Mix aus entspanntem Gameplay, Humor und ständig neuen Ideen macht extrem süchtig.</p>
+                        <div class="store-links">
+                            <a href="https://store.steampowered.com/search/?term=Dave+the+Diver" target="_blank" rel="noopener noreferrer" class="store-btn">Steam &#8599;</a>
+                            <a href="https://store.playstation.com/de-de/search/Dave%20the%20Diver" target="_blank" rel="noopener noreferrer" class="store-btn">PlayStation &#8599;</a>
+                            <a href="https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Dave%20the%20Diver" target="_blank" rel="noopener noreferrer" class="store-btn">Nintendo &#8599;</a>
+                        </div>
+                    </div>
+                </div>
 
-                <h2>6. Slay the Princess</h2>
-                <ul>
-                    <li><strong>Studio / Genre:</strong> Black Tabby Games • Psychologisches Visual-Novel / Horror</li>
-                    <li><strong>Plattformen:</strong> PC, PS4, PS5, Xbox Series X|S, Nintendo Switch</li>
-                    <li><strong>Warum es eine Perle ist:</strong> Komplett handgezeichnet, fantastisch vertont und voller überraschender Wendungen. Jede Entscheidung verändert die Geschichte und die Figuren spürbar – perfekt für ein paar intensive Abende am Stück.</li>
-                </ul>
+                <!-- 6. Slay the Princess -->
+                <div class="indie-entry">
+                    <div class="indie-img">
+                        <img src="images/Slay_the_Princess.jpg" alt="Slay the Princess" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Bild: Slay the Princess</span>';">
+                    </div>
+                    <div class="indie-content">
+                        <h2>6. Slay the Princess</h2>
+                        <div class="indie-meta">Black Tabby Games • Psychologisches Visual-Novel / Horror • PC, PS4/5, Xbox, Switch</div>
+                        <p>Komplett handgezeichnet, fantastisch vertont und voller überraschender Wendungen. Jede Entscheidung verändert die Geschichte und die Figuren spürbar – perfekt für ein paar intensive Abende am Stück.</p>
+                        <div class="store-links">
+                            <a href="https://store.steampowered.com/search/?term=Slay+the+Princess" target="_blank" rel="noopener noreferrer" class="store-btn">Steam &#8599;</a>
+                            <a href="https://store.playstation.com/de-de/search/Slay%20the%20Princess" target="_blank" rel="noopener noreferrer" class="store-btn">PlayStation &#8599;</a>
+                            <a href="https://www.xbox.com/de-DE/Search/Results?q=Slay%20the%20Princess" target="_blank" rel="noopener noreferrer" class="store-btn">Xbox &#8599;</a>
+                            <a href="https://www.nintendo.com/de-de/Suche-/Suche-299117.html?q=Slay%20the%20Princess" target="_blank" rel="noopener noreferrer" class="store-btn">Nintendo &#8599;</a>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="guide-tip">
                     <strong>SpecPlay-Tipp:</strong> Fast alle Indie-Perlen laufen auch auf älteren PCs, Laptops oder Handhelds (wie Steam Deck &amp; Switch) butterweich mit hohen FPS – und kosten im Sale oft weniger als ein Kinobesuch.
