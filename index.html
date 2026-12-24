@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpecPlay – Game Info Hub</title>
+    <!-- Favicon im Browser-Tab -->
+    <link rel="icon" type="image/png" href="Controller.png">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header – bleibt schön schlank */
+        .site-header {
+            background-color: #181818;
+            border-bottom: 1px solid #2c2c2c;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: nowrap;
+        }
+
+        /* Hauptlogo – groß, ohne den Header aufzublasen */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            height: 44px;
+        }
+
+        .logo img {
+            height: 124px;
+            width: auto;
+            display: block;
+            margin: -22px 0;
+            filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.25));
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .main-nav a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 700;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #00e5ff;
+        }
+
+        .search-box input {
+            padding: 0.5rem 0.9rem;
+            background-color: #242424;
+            border: 1px solid #383838;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.9rem;
+            width: 220px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: #00e5ff;
+        }
+
+        /* Main & Seiten-Ansichten */
+        main {
+            flex: 1;
+            padding-bottom: 3rem;
+        }
+
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        .page-intro {
+            margin: 2rem 0 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #2c2c2c;
+        }
+
+        .page-intro h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.35rem;
+        }
+
+        .page-intro p {
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        /* Hero */
+        .hero-section {
+            margin: 2rem 0;
+            padding: 3rem 2.5rem;
+            background: linear-gradient(135deg, #1b1b1b 0%, #142226 100%);
+            border: 1px solid #2c3e42;
+            border-radius: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(0, 229, 255, 0.15);
+            color: #00e5ff;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            padding: 0.25rem 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-section p {
+            max-width: 600px;
+            color: #bdbdbd;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.65rem 1.3rem;
+            background-color: #00e5ff;
+            color: #0a0a0a;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 2rem 0 1rem;
+            padding: 0.5rem 1rem;
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            color: #00e5ff;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .btn-back:hover {
+            border-color: #00e5ff;
+            background-color: #202c30;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0 1.25rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-bar h2 {
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .filter-meta {
+            color: #888;
+            font-size: 0.9rem;
+            font-weight: normal;
+            margin-left: 0.5rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-buttons button {
+            padding: 0.45rem 0.95rem;
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            color: #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .filter-buttons button:hover {
+            border-color: #555;
+            color: #fff;
+        }
+
+        .filter-buttons button.active {
+            background-color: #00e5ff;
+            border-color: #00e5ff;
+            color: #0a0a0a;
+            font-weight: 600;
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game-card {
+            background-color: #1a1a1a;
+            border: 1px solid #2c2c2c;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-3px);
+            border-color: #00e5ff;
+        }
+
+        .card-img {
+            height: 150px;
+            background-color: #242424;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #2c2c2c;
+            position: relative;
+        }
+
+        .card-platform {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background-color: rgba(18, 18, 18, 0.85);
+            color: #00e5ff;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+        }
+
+        .card-body {
+            padding: 1.2rem;
+            flex: 1;
+        }
+
+        .card-body h3 {
+            color: #fff;
+            font-size: 1.15rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-body .meta {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffcc00;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-body p.desc {
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        /* Release-Liste */
+        .release-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .release-row {
+            background-color: #1a1a1a;
+            border: 1px solid #2c2c2c;
+            border-radius: 10px;
+            padding: 1.1rem 1.4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+        .release-row:hover {
+            border-color: #00e5ff;
+            transform: translateX(4px);
+        }
+
+        .release-date {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffcc00;
+            min-width: 150px;
+        }
+
+        .release-info {
+            flex: 1;
+        }
+
+        .release-info h3 {
+            color: #fff;
+            font-size: 1.15rem;
+        }
+
+        .release-info p {
+            color: #999;
+            font-size: 0.88rem;
+        }
+
+        /* Kategorien-Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .category-card {
+            background: linear-gradient(145deg, #1a1a1a, #162024);
+            border: 1px solid #2c2c2c;
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .category-card:hover {
+            border-color: #00e5ff;
+            transform: translateY(-3px);
+        }
+
+        .category-card h3 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .category-card span {
+            color: #00e5ff;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        /* Guides-Grid (klickbar) */
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .guide-card {
+            background-color: #1a1a1a;
+            border: 1px solid #2c2c2c;
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .guide-card:hover {
+            border-color: #00e5ff;
+            transform: translateY(-3px);
+        }
+
+        .guide-card h3 {
+            color: #fff;
+            font-size: 1.25rem;
+        }
+
+        .guide-card p {
+            color: #aaa;
+            font-size: 0.92rem;
+            flex: 1;
+        }
+
+        .guide-card .guide-link {
+            color: #ffcc00;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-top: 0.35rem;
+        }
+
+        /* Guide-Artikel Detailseite */
+        .guide-article {
+            background-color: #1a1a1a;
+            border: 1px solid #2c2c2c;
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-width: 880px;
+        }
+
+        .guide-article h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.4rem;
+        }
+
+        .guide-subtitle {
+            color: #ffcc00;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .guide-article p.lead {
+            color: #d0d0d0;
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #2c2c2c;
+        }
+
+        .guide-article h2 {
+            color: #00e5ff;
+            font-size: 1.35rem;
+            margin: 1.8rem 0 0.75rem;
+        }
+
+        .guide-article ul,
+        .guide-article ol {
+            padding-left: 1.35rem;
+            color: #ccc;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 1rem;
+        }
+
+        .guide-article li strong {
+            color: #fff;
+        }
+
+        .guide-tip {
+            margin-top: 2rem;
+            padding: 1.15rem 1.35rem;
+            background: rgba(0, 229, 255, 0.08);
+            border-left: 4px solid #00e5ff;
+            border-radius: 6px;
+            color: #e0e0e0;
+        }
+
+        .guide-tip strong {
+            color: #00e5ff;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #777;
+            border: 1px dashed #333;
+            border-radius: 10px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 200;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background-color: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            max-width: 520px;
+            width: 100%;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+        }
+
+        .modal h2 {
+            color: #fff;
+            margin-bottom: 0.4rem;
+        }
+
+        .modal .meta {
+            color: #00e5ff;
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal p {
+            color: #ccc;
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-specs {
+            background-color: #141414;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            font-size: 0.88rem;
+            color: #bbb;
+        }
+
+        .modal-specs div {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .modal-specs div:last-child {
+            border-bottom: none;
+        }
+
+        /* Schwebender Controller-Button unten rechts */
+        .controller-fab {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: #181818;
+            border: 1px solid #00e5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 10px rgba(0, 229, 255, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.25s, transform 0.25s, background-color 0.2s;
+            z-index: 150;
+        }
+
+        .controller-fab.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .controller-fab:hover {
+            background-color: #202c30;
+            transform: translateY(-2px);
+        }
+
+        .controller-fab img {
+            width: 34px;
+            height: auto;
+            display: block;
+        }
+
+        /* Footer */
+        .site-footer {
+            border-top: 1px solid #2c2c2c;
+            padding: 1.5rem 0;
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+            background-color: #151515;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#start" class="logo" data-page="start">
+                <img src="SpecPlay_Logo.png" alt="SpecPlay – Game Info Hub">
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="#start" class="active" data-page="start">Start</a>
+                <a href="#releases" data-page="releases">Releases</a>
+                <a href="#kategorien" data-page="kategorien">Kategorien</a>
+                <a href="#guides" data-page="guides">Guides</a>
+            </nav>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Game suchen...">
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- SEITE 1: START -->
+        <div id="page-start" class="page-view active">
+            <section class="hero-section">
+                <span class="badge">Highlight</span>
+                <h1>Cyber Horizon 2027</h1>
+                <p>Alle Eckdaten, Plattform-Infos, Systemanforderungen und Release-Termine kompakt an einem Ort – das erste Featured Game für deinen neuen Hub.</p>
+                <button class="btn" id="heroBtn">Details ansehen</button>
+            </section>
+
+            <section class="filter-bar">
+                <h2>Aktuelle Games <span class="filter-meta" id="resultCount">(6)</span></h2>
+                <div class="filter-buttons" id="filterButtons">
+                    <button class="active" data-filter="Alle">Alle</button>
+                    <button data-filter="PC">PC</button>
+                    <button data-filter="Konsole">Konsole</button>
+                    <button data-filter="Indie">Indie</button>
+                </div>
+            </section>
+
+            <section class="games-grid" id="gamesGrid"></section>
+        </div>
+
+        <!-- SEITE 2: RELEASES -->
+        <div id="page-releases" class="page-view">
+            <section class="page-intro">
+                <h1>Release-Kalender</h1>
+                <p>Alle kommenden und aktuellen Spiele nach Zeitraum im Überblick. Klick auf einen Eintrag für die Details.</p>
+            </section>
+            <section class="release-list" id="releaseList"></section>
+        </div>
+
+        <!-- SEITE 3: KATEGORIEN -->
+        <div id="page-kategorien" class="page-view">
+            <section class="page-intro">
+                <h1>Kategorien &amp; Genres</h1>
+                <p>Wähle ein Genre aus, um direkt zu den passenden Spielen auf der Startseite zu springen.</p>
+            </section>
+            <section class="category-grid" id="categoryGrid"></section>
+        </div>
+
+        <!-- SEITE 4: GUIDES ÜBERSICHT -->
+        <div id="page-guides" class="page-view">
+            <section class="page-intro">
+                <h1>Guides &amp; Tipps</h1>
+                <p>Wähle einen Guide aus, um ihn auf einer eigenen Seite zu öffnen.</p>
+            </section>
+            <section class="guides-grid">
+                <article class="guide-card" onclick="openGuide('hardware-fps')">
+                    <span class="badge">Guide</span>
+                    <h3>Einsteiger-Guide: Hardware &amp; FPS</h3>
+                    <p>Mehr Bilder, weniger Ruckeln – die wichtigsten Regler, Upscaling und Bottleneck-Checks einfach erklärt.</p>
+                    <span class="guide-link">Guide öffnen &rarr;</span>
+                </article>
+                <article class="guide-card" onclick="openGuide('top-releases')">
+                    <span class="badge">Entwurf</span>
+                    <h3>Top-Releases im Winter 2026/27</h3>
+                    <p>Platzhalter für eine kuratierte Übersicht der spannendsten Titel in den nächsten Monaten.</p>
+                    <span class="guide-link">Vorschau öffnen &rarr;</span>
+                </article>
+                <article class="guide-card" onclick="openGuide('indie-perlen')">
+                    <span class="badge">Entwurf</span>
+                    <h3>Indie-Perlen, die man leicht übersieht</h3>
+                    <p>Platzhalter für kleine Studios, starke Konzepte und Geheimtipps abseits der AAA-Blockbuster.</p>
+                    <span class="guide-link">Vorschau öffnen &rarr;</span>
+                </article>
+            </section>
+        </div>
+
+        <!-- UNTERSEITE: GUIDE 1 (HARDWARE & FPS) -->
+        <div id="page-guide-hardware-fps" class="page-view">
+            <button class="btn-back" onclick="switchPage('guides')">&larr; Zurück zu den Guides</button>
+            <article class="guide-article">
+                <span class="badge">SpecPlay Guide</span>
+                <h1>Einsteiger-Guide: Hardware &amp; FPS</h1>
+                <div class="guide-subtitle">Mehr Bilder, weniger Ruckeln – so holst du das Maximum aus deinem Setup.</div>
+                <p class="lead">Egal ob brandneuer High-End-Rechner oder treue Mittelklasse-Kiste: Fast jedes Spiel läuft deutlich flüssiger, wenn man weiß, welche Regler wirklich Leistung kosten und welche man getrost oben lassen kann. Hier sind die wichtigsten Grundlagen auf einen Blick.</p>
+
+                <h2>1. Was bedeuten FPS &amp; Hertz eigentlich?</h2>
+                <ul>
+                    <li><strong>FPS (Frames per Second):</strong> Die Anzahl der Einzelbilder, die deine Grafikkarte pro Sekunde berechnet. 30 FPS sind spielbar für ruhige Story-Games, 60 FPS sind der solide Standard, und ab 120+ FPS fühlt sich die Steuerung spürbar direkter an.</li>
+                    <li><strong>Hz (Hertz):</strong> Wie oft dein Monitor das Bild pro Sekunde aktualisieren kann. Ein 144-Hz-Monitor bringt dir am meisten, wenn dein PC auch möglichst nah an 144 FPS herankommt.</li>
+                </ul>
+
+                <h2>2. Die größten FPS-Fresser in den Einstellungen</h2>
+                <ol>
+                    <li><strong>Schattenqualität:</strong> Von <em>Ultra</em> auf <em>Mittel</em> oder <em>Hoch</em> bringt oft 15–25 % mehr FPS.</li>
+                    <li><strong>Volumetrischer Nebel &amp; Wolken:</strong> Frisst extrem viel GPU-Leistung, fällt im Eifer des Gefechts aber kaum auf.</li>
+                    <li><strong>Raytracing:</strong> Sieht beeindruckend aus, halbiert aber schnell die Framerate. Im Zweifel zuerst deaktivieren oder nur auf Reflexionen beschränken.</li>
+                    <li><strong>Umgebungsverdeckung (Ambient Occlusion):</strong> Auf <em>Mittel</em> oder <em>SSAO</em> statt der höchsten Stufe stellen.</li>
+                </ol>
+
+                <h2>3. Upscaling nutzen: Kostenlose FPS per Klick</h2>
+                <ul>
+                    <li><strong>DLSS (NVIDIA), FSR (AMD) &amp; XeSS (Intel):</strong> Berechnen das Bild intern kleiner und skalieren es sauber hoch.</li>
+                    <li><strong>Empfehlung für den Start:</strong> Stell das Upscaling auf <em>Qualität</em>. Das Bild bleibt fast identisch scharf, die FPS steigen aber sofort spürbar an.</li>
+                    <li><strong>Frame Generation:</strong> Super für hohe Bildraten in Singleplayer-Titeln – bei schnellen Multiplayer-Shootern aber lieber auslassen, um den Input-Lag gering zu halten.</li>
+                </ul>
+
+                <h2>4. Wann bremst welches Teil? (Bottleneck-Check)</h2>
+                <ul>
+                    <li><strong>Grafikkarte (GPU) am Limit (95–100 %):</strong> Genau so soll es im Gaming sein. Mehr FPS gibt’s über niedrigere Grafik-Settings oder Upscaling.</li>
+                    <li><strong>Prozessor (CPU) am Limit:</strong> Die GPU langweilt sich, während das Spiel in Städten oder bei vielen Gegnern stockt. Hier helfen niedrigere Einstellungen für <em>Bevölkerungsdichte</em>, <em>Sichtweite</em> oder <em>Physik</em>.</li>
+                    <li><strong>RAM voll:</strong> Bei modernen Titeln sind 16 GB das Minimum; mit 32 GB bist du entspannt auf der sicheren Seite gegen Nachladeruckler.</li>
+                </ul>
+
+                <h2>5. Drei Quick-Wins außerhalb des Spiels</h2>
+                <ul>
+                    <li><strong>Grafiktreiber aktuell halten:</strong> Neue Game-Ready-Treiber bringen oft direkte Optimierungen für aktuelle Releases.</li>
+                    <li><strong>Spiel auf eine SSD packen:</strong> Verkürzt Ladezeiten massiv und verhindert Textur-Pop-ins.</li>
+                    <li><strong>V-Sync / Framelimit sinnvoll setzen:</strong> Mit G-Sync oder FreeSync schaltest du V-Sync im Spiel am besten aus und begrenzt die FPS knapp unter der Monitor-Hz-Zahl (z. B. 141 FPS bei 144 Hz).</li>
+                </ul>
+
+                <div class="guide-tip">
+                    <strong>SpecPlay-Tipp:</strong> Nicht jeder Ultra-Regler lohnt sich. Stell zuerst <strong>Texturen</strong> so hoch, wie es dein Grafikspeicher (VRAM) erlaubt, und regle danach Schatten und Nebel herunter – so bleibt die Optik knackig und die Framerate stabil.
+                </div>
+            </article>
+        </div>
+
+        <!-- UNTERSEITE: GUIDE 2 (ENTWURF) -->
+        <div id="page-guide-top-releases" class="page-view">
+            <button class="btn-back" onclick="switchPage('guides')">&larr; Zurück zu den Guides</button>
+            <article class="guide-article">
+                <span class="badge">Entwurf</span>
+                <h1>Top-Releases im Winter 2026/27</h1>
+                <div class="guide-subtitle">Platzhalter-Seite – hier kommt bald deine Übersicht rein.</div>
+                <p class="lead">Diese Unterseite ist schon fertig verdrahtet und wartet nur noch auf deinen Text, Trailer-Links oder Highlight-Listen.</p>
+            </article>
+        </div>
+
+        <!-- UNTERSEITE: GUIDE 3 (ENTWURF) -->
+        <div id="page-guide-indie-perlen" class="page-view">
+            <button class="btn-back" onclick="switchPage('guides')">&larr; Zurück zu den Guides</button>
+            <article class="guide-article">
+                <span class="badge">Entwurf</span>
+                <h1>Indie-Perlen, die man leicht übersieht</h1>
+                <div class="guide-subtitle">Platzhalter-Seite – hier kommen bald deine Geheimtipps rein.</div>
+                <p class="lead">Diese Unterseite ist schon fertig verdrahtet und wartet nur noch auf deine Empfehlungen abseits der AAA-Blockbuster.</p>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 SpecPlay – Dein Game Info Hub</p>
+        </div>
+    </footer>
+
+    <!-- Detail-Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" role="dialog" aria-modal="true">
+            <button class="modal-close" id="modalClose" aria-label="Schließen">&times;</button>
+            <h2 id="modalTitle"></h2>
+            <div class="meta" id="modalMeta"></div>
+            <p id="modalDesc"></p>
+            <div class="modal-specs" id="modalSpecs"></div>
+        </div>
+    </div>
+
+    <!-- Schwebender Controller-Button -->
+    <button id="scrollTopBtn" class="controller-fab" aria-label="Nach oben scrollen" title="Nach oben">
+        <img src="Controller.png" alt="Nach oben">
+    </button>
+
+    <script>
+        const games = [
+            {
+                id: 0,
+                title: "Cyber Horizon 2027",
+                platform: "PC",
+                genre: "Action-RPG",
+                release: "Q2 2027",
+                developer: "NeonForge Studios",
+                desc: "Open-World-Sci-Fi-RPG mit dynamischem Wettersystem und starkem Fokus auf Story-Entscheidungen."
+            },
+            {
+                id: 1,
+                title: "Ashen Echoes",
+                platform: "Konsole",
+                genre: "Soulslike",
+                release: "November 2026",
+                developer: "IronPeak Games",
+                desc: "Düsteres Fantasy-Abenteuer mit präzisem Kampfsystem und weitläufigen, verbundenen Gebieten."
+            },
+            {
+                id: 2,
+                title: "Pixel Drift",
+                platform: "Indie",
+                genre: "Arcade Racer",
+                release: "Januar 2027",
+                developer: "RetroBit Collective",
+                desc: "Schneller Top-Down-Racer mit Synthwave-Soundtrack, Streckeneditor und lokalem Multiplayer."
+            },
+            {
+                id: 3,
+                title: "Stellar Outpost",
+                platform: "PC",
+                genre: "Strategie / Aufbau",
+                release: "März 2027",
+                developer: "OrbitWorks",
+                desc: "Kolonie-Simulation auf fremden Planeten mit tiefgreifendem Ressourcen- und Logistik-Management."
+            },
+            {
+                id: 4,
+                title: "Valhalla Strike",
+                platform: "Konsole",
+                genre: "Action-Adventure",
+                release: "Sommer 2027",
+                developer: "Nordic Pulse",
+                desc: "Cineastisches Koop-Abenteuer in einer mythologischen Winterwelt mit Fokus auf Taktik."
+            },
+            {
+                id: 5,
+                title: "Hollow Signal",
+                platform: "Indie",
+                genre: "Sci-Fi Horror",
+                release: "Oktober 2026",
+                developer: "QuietRoom Interactive",
+                desc: "Atmosphärisches Rätsel- und Horror-Spiel auf einer verlassenen Forschungsstation."
+            }
+        ];
+
+        let activeFilter = "Alle";
+        let searchQuery = "";
+
+        const gamesGrid = document.getElementById("gamesGrid");
+        const releaseList = document.getElementById("releaseList");
+        const categoryGrid = document.getElementById("categoryGrid");
+        const resultCount = document.getElementById("resultCount");
+        const filterButtons = document.getElementById("filterButtons");
+        const searchInput = document.getElementById("searchInput");
+
+        const modalOverlay = document.getElementById("modalOverlay");
+        const modalClose = document.getElementById("modalClose");
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+        function switchPage(pageName) {
+            document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+            document.querySelectorAll("#mainNav a").forEach(a => a.classList.remove("active"));
+
+            const targetView = document.getElementById(`page-${pageName}`);
+            const targetLink = document.querySelector(`#mainNav a[data-page="${pageName}"]`);
+            if (targetView) targetView.classList.add("active");
+            if (targetLink) targetLink.classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openGuide(guideSlug) {
+            document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+            document.querySelectorAll("#mainNav a").forEach(a => a.classList.remove("active"));
+
+            const guideView = document.getElementById(`page-guide-${guideSlug}`);
+            const guidesNav = document.querySelector(`#mainNav a[data-page="guides"]`);
+            if (guideView) guideView.classList.add("active");
+            if (guidesNav) guidesNav.classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.querySelectorAll("[data-page]").forEach(el => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                switchPage(el.dataset.page);
+            });
+        });
+
+        function renderGames() {
+            const filtered = games.filter(g => {
+                const matchesFilter = activeFilter === "Alle" || g.platform === activeFilter;
+                const matchesSearch = g.title.toLowerCase().includes(searchQuery) || g.genre.toLowerCase().includes(searchQuery);
+                return matchesFilter && matchesSearch;
+            });
+
+            resultCount.textContent = `(${filtered.length})`;
+
+            if (filtered.length === 0) {
+                gamesGrid.innerHTML = `<div class="empty-state">Keine Games für diese Suche oder diesen Filter gefunden.</div>`;
+                return;
+            }
+
+            gamesGrid.innerHTML = filtered.map(game => `
+                <article class="game-card" onclick="openModal(${game.id})">
+                    <div class="card-img">
+                        <span>Bild-Platzhalter</span>
+                        <span class="card-platform">${game.platform}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>${game.title}</h3>
+                        <p class="meta">${game.genre} • Release ${game.release}</p>
+                        <p class="desc">${game.desc}</p>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderReleases() {
+            releaseList.innerHTML = games.map(game => `
+                <div class="release-row" onclick="openModal(${game.id})">
+                    <div class="release-date">${game.release}</div>
+                    <div class="release-info">
+                        <h3>${game.title}</h3>
+                        <p>${game.genre} • ${game.developer}</p>
+                    </div>
+                    <span class="badge" style="margin-bottom:0;">${game.platform}</span>
+                </div>
+            `).join("");
+        }
+
+        function renderCategories() {
+            const counts = {};
+            games.forEach(g => {
+                counts[g.genre] = (counts[g.genre] || 0) + 1;
+            });
+
+            categoryGrid.innerHTML = Object.entries(counts).map(([genre, count]) => `
+                <div class="category-card" onclick="filterByGenre('${genre}')">
+                    <h3>${genre}</h3>
+                    <span>${count} ${count === 1 ? "Spiel" : "Spiele"}</span>
+                </div>
+            `).join("");
+        }
+
+        function filterByGenre(genre) {
+            searchInput.value = genre;
+            searchQuery = genre.toLowerCase();
+            activeFilter = "Alle";
+            document.querySelectorAll("#filterButtons button").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.filter === "Alle");
+            });
+            renderGames();
+            switchPage("start");
+        }
+
+        function openModal(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+            document.getElementById("modalTitle").textContent = game.title;
+            document.getElementById("modalMeta").textContent = `${game.platform} • ${game.genre}`;
+            document.getElementById("modalDesc").textContent = game.desc;
+            document.getElementById("modalSpecs").innerHTML = `
+                <div><span>Entwickler</span><strong>${game.developer}</strong></div>
+                <div><span>Plattform</span><strong>${game.platform}</strong></div>
+                <div><span>Release</span><strong>${game.release}</strong></div>
+            `;
+            modalOverlay.classList.add("open");
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove("open");
+        }
+
+        filterButtons.addEventListener("click", (e) => {
+            if (e.target.tagName !== "BUTTON") return;
+            document.querySelectorAll("#filterButtons button").forEach(btn => btn.classList.remove("active"));
+            e.target.classList.add("active");
+            activeFilter = e.target.dataset.filter;
+            renderGames();
+        });
+
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            renderGames();
+            if (!document.getElementById("page-start").classList.contains("active")) {
+                switchPage("start");
+            }
+        });
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 250) {
+                scrollTopBtn.classList.add("visible");
+            } else {
+                scrollTopBtn.classList.remove("visible");
+            }
+        });
+
+        scrollTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        document.getElementById("heroBtn").addEventListener("click", () => openModal(0));
+        modalClose.addEventListener("click", closeModal);
+        modalOverlay.addEventListener("click", (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        renderGames();
+        renderReleases();
+        renderCategories();
+    </script>
+</body>
+</html>
