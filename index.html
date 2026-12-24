@@ -1018,61 +1018,127 @@
         <img src="Controller.png" alt="Nach oben">
     </button>
 
-    <script>
+<script>
         const games = [
             {
                 id: 0,
-                title: "Cyber Horizon 2027",
-                platform: "PC",
-                genre: "Action-RPG",
-                release: "Q2 2027",
-                developer: "NeonForge Studios",
-                desc: "Open-World-Sci-Fi-RPG mit dynamischem Wettersystem und starkem Fokus auf Story-Entscheidungen."
+                title: "Lost Hellden",
+                platform: "Konsole",
+                platformsFull: "PC, PS4, PS5, Xbox Series X|S, Nintendo Switch",
+                genre: "RPG",
+                release: "30. Dezember 2026",
+                developer: "Artisan Studios",
+                publisher: "k. A.",
+                specs: "Keine offiziellen PC-Anforderungen veröffentlicht",
+                desc: "Das letzte große Rollenspiel-Release zum Jahreswechsel 2026/27 für nahezu alle aktuellen Plattformen."
             },
             {
                 id: 1,
-                title: "Ashen Echoes",
-                platform: "Konsole",
-                genre: "Soulslike",
-                release: "November 2026",
-                developer: "IronPeak Games",
-                desc: "Düsteres Fantasy-Abenteuer mit präzisem Kampfsystem und weitläufigen, verbundenen Gebieten."
+                title: "Armatus",
+                platform: "PC",
+                platformsFull: "PC, PS5, Xbox Series X|S, Nintendo Switch 2",
+                genre: "Action-Adventure",
+                release: "7. Januar 2027",
+                developer: "Armatus Team",
+                publisher: "k. A.",
+                specs: "Min.: i5-8400 / Ryzen 5 2600, 16 GB RAM, GTX 1070 • Empf.: i5-12600K / Ryzen 5 5600X, 32 GB RAM, RTX 3070, 60 GB (Win 11)",
+                desc: "Bietet umfangreiche Komfort-Optionen wie Save Anytime, anpassbare Textgrößen und ist ohne Quick-Time-Events spielbar."
             },
             {
                 id: 2,
-                title: "Pixel Drift",
-                platform: "Indie",
-                genre: "Arcade Racer",
-                release: "Januar 2027",
-                developer: "RetroBit Collective",
-                desc: "Schneller Top-Down-Racer mit Synthwave-Soundtrack, Streckeneditor und lokalem Multiplayer."
+                title: "Danganronpa 2x2",
+                platform: "Konsole",
+                platformsFull: "PC, PS5, Nintendo Switch, Nintendo Switch 2",
+                genre: "Visual Novel",
+                release: "14. Januar 2027",
+                developer: "Spike Chunsoft",
+                publisher: "Spike Chunsoft",
+                specs: "Keine offiziellen PC-Anforderungen veröffentlicht",
+                desc: "Neuauflage und Collection rund um den Kult-Krimi-Visual-Novel-Hit für PC und Konsolen."
             },
             {
                 id: 3,
-                title: "Stellar Outpost",
+                title: "Stranger Than Heaven",
                 platform: "PC",
-                genre: "Strategie / Aufbau",
-                release: "März 2027",
-                developer: "OrbitWorks",
-                desc: "Kolonie-Simulation auf fremden Planeten mit tiefgreifendem Ressourcen- und Logistik-Management."
+                platformsFull: "PC, PS5, Xbox Series X|S",
+                genre: "Action-Adventure",
+                release: "15. Januar 2027",
+                developer: "Ryu Ga Gotoku Studio",
+                publisher: "SEGA",
+                specs: "Min.: i5-8400, 10 GB RAM, RTX 2060 • Empf.: i7-8700K / Ryzen 5 3600, 16 GB RAM, RTX 4070 / RX 6700 XT (12 GB VRAM), 65 GB, Win 11",
+                desc: "Spielt in Japan von 1915 bis in die 1960er, nutzt die Dragon Engine und Denuvo. Auf High sind 12 GB VRAM entscheidend."
             },
             {
                 id: 4,
-                title: "Valhalla Strike",
-                platform: "Konsole",
-                genre: "Action-Adventure",
-                release: "Sommer 2027",
-                developer: "Nordic Pulse",
-                desc: "Cineastisches Koop-Abenteuer in einer mythologischen Winterwelt mit Fokus auf Taktik."
+                title: "Ananta",
+                platform: "PC",
+                platformsFull: "PC, PS5, iOS, Android (Free-to-Play)",
+                genre: "Open-World-RPG",
+                release: "15. Januar 2027",
+                developer: "Naked Rain",
+                publisher: "NetEase Games",
+                specs: "Min.: i5-9400F, 16 GB RAM, GTX 1060 6 GB, 40 GB • Empf.: i7-12700K / Ryzen 9 9900X, 32 GB RAM, RTX 3080, 100 GB SSD",
+                desc: "Free-to-Play Open-World-Action-RPG (Solo & Online-Koop). DLSS 4.5 und Raytracing folgen laut NVIDIA per Update."
             },
             {
                 id: 5,
-                title: "Hollow Signal",
+                title: "TankRat",
                 platform: "Indie",
-                genre: "Sci-Fi Horror",
-                release: "Oktober 2026",
-                developer: "QuietRoom Interactive",
-                desc: "Atmosphärisches Rätsel- und Horror-Spiel auf einer verlassenen Forschungsstation."
+                platformsFull: "PC (Steam, Epic Games Store), PS5",
+                genre: "Fahrzeug-Action",
+                release: "15. Januar 2027",
+                developer: "Alpha Channel Inc.",
+                publisher: "Kepler Interactive",
+                specs: "Min.: i7-8700K, 8 GB RAM, GTX 1070 Ti • Empf.: i7-10700K / Ryzen 5 5600X, 12 GB RAM, RTX 3070 / RX 6700 XT, 45 GB SSD, Win 11",
+                desc: "Fahrzeug-Action mit Roguelite-Progression und über 40 modularen Bauteilen. SSD wird dringend empfohlen."
+            },
+            {
+                id: 6,
+                title: "Forza Horizon 6: Racers Paradise (DLC)",
+                platform: "PC",
+                platformsFull: "Xbox Series X|S, PC, Xbox Cloud Gaming",
+                genre: "Rennspiel",
+                release: "21. Januar 2027",
+                developer: "Playground Games",
+                publisher: "Xbox Game Studios",
+                specs: "Basisspiel Forza Horizon 6 erforderlich",
+                desc: "Erste große Erweiterung mit Kurs auf Okinawa, vier neuen Renndisziplinen und einem Rivalen, verkörpert von Sung Kang."
+            },
+            {
+                id: 7,
+                title: "Until Dawn 2",
+                platform: "Konsole",
+                platformsFull: "PS5 (Exklusiv)",
+                genre: "Horror",
+                release: "28. Januar 2027",
+                developer: "Firesprite",
+                publisher: "Sony Interactive Entertainment",
+                specs: "PS5-Exklusivtitel",
+                desc: "Neues interaktives Horror-Abenteuer auf einer tropischen Insel mit verzweigtem Entscheidungssystem."
+            },
+            {
+                id: 8,
+                title: "Metroid Ravenous",
+                platform: "Konsole",
+                platformsFull: "Nintendo Switch 2 (Exklusiv)",
+                genre: "Action-Adventure",
+                release: "28. Januar 2027",
+                developer: "MercurySteam & Nintendo EPD",
+                publisher: "Nintendo",
+                specs: "Nintendo Switch 2-Exklusivtitel",
+                desc: "Neues 2D-Action-Adventure mit Samus Aran und einer neuen Mechanik zum Absorbieren feindlicher Energie."
+            },
+            {
+                id: 9,
+                title: "Metro 2039",
+                platform: "PC",
+                platformsFull: "PC, PS5, Xbox Series X|S",
+                genre: "Shooter / Horror",
+                release: "4. Februar 2027",
+                developer: "4A Games",
+                publisher: "Deep Silver",
+                specs: "Bonus-Ausblick: PC-Specs folgen zum Release",
+                desc: "Rückkehr in die dunklen, beklemmenden Moskauer Tunnel als erstes großes Februar-Highlight."
             }
         ];
 
@@ -1122,7 +1188,10 @@
         function renderGames() {
             const filtered = games.filter(g => {
                 const matchesFilter = activeFilter === "Alle" || g.platform === activeFilter;
-                const matchesSearch = g.title.toLowerCase().includes(searchQuery) || g.genre.toLowerCase().includes(searchQuery);
+                const matchesSearch =
+                    g.title.toLowerCase().includes(searchQuery) ||
+                    g.genre.toLowerCase().includes(searchQuery) ||
+                    g.publisher.toLowerCase().includes(searchQuery);
                 return matchesFilter && matchesSearch;
             });
 
@@ -1154,7 +1223,7 @@
                     <div class="release-date">${game.release}</div>
                     <div class="release-info">
                         <h3>${game.title}</h3>
-                        <p>${game.genre} • ${game.developer}</p>
+                        <p>${game.genre} • ${game.publisher !== "k. A." ? game.publisher : game.developer}</p>
                     </div>
                     <span class="badge" style="margin-bottom:0;">${game.platform}</span>
                 </div>
@@ -1190,12 +1259,13 @@
             const game = games.find(g => g.id === id);
             if (!game) return;
             document.getElementById("modalTitle").textContent = game.title;
-            document.getElementById("modalMeta").textContent = `${game.platform} • ${game.genre}`;
+            document.getElementById("modalMeta").textContent = `${game.genre} • Release ${game.release}`;
             document.getElementById("modalDesc").textContent = game.desc;
             document.getElementById("modalSpecs").innerHTML = `
                 <div><span>Entwickler</span><strong>${game.developer}</strong></div>
-                <div><span>Plattform</span><strong>${game.platform}</strong></div>
-                <div><span>Release</span><strong>${game.release}</strong></div>
+                <div><span>Publisher</span><strong>${game.publisher}</strong></div>
+                <div><span>Plattformen</span><strong>${game.platformsFull}</strong></div>
+                <div><span>PC-Specs / Hinweis</span><strong style="text-align:right; max-width:65%;">${game.specs}</strong></div>
             `;
             modalOverlay.classList.add("open");
         }
